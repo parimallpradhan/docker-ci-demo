@@ -18,12 +18,11 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                echo 'Building Docker Image'
+                
 
-                sh '''
-                docker build \
-                -t $IMAGE_NAME:$IMAGE_TAG .
-                '''
+                script {
+                    echo 'Building Docker Image'
+                    docker.build("myapp:${BUILD_NUMBER}")
             }
         }
 
