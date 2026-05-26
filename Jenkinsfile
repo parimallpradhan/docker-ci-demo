@@ -3,7 +3,7 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = "cicd-demo"
+        IMAGE_NAME = "cicd-demo:v1"
         IMAGE_TAG = "${BUILD_NUMBER}"
     }
 
@@ -18,11 +18,13 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                script {
-                    echo 'Building Docker Image'
-                    docker.build("myapp:${BUILD_NUMBER}")
+                echo 'Building Docker Image'
+
+                sh '''
+                docker build \
+                -t $IMAGE_NAME:$IMAGE_TAG .
+                '''
             }
-        }
         }
 
         stage('Verify Image') {
