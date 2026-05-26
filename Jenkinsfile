@@ -18,8 +18,6 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                
-
                 script {
                     echo 'Building Docker Image'
                     docker.build("myapp:${BUILD_NUMBER}")
