@@ -23,6 +23,7 @@ pipeline {
                     docker.build("myapp:${BUILD_NUMBER}")
             }
         }
+        }
 
         stage('Verify Image') {
             steps {
